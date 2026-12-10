@@ -1,7 +1,11 @@
+
 function MovieList({ movies, error }) {
   return (
     <fieldset>
-      <div className="space-y-3 rounded-lg border border-slate-200 p-4">
+      <div
+        className={`space-y-3 rounded-lg border p-4 ${error ? "border-red-500" : "border-slate-200"
+          }`}
+      >
         {movies.map((movie) => (
           <label
             key={movie.title}
@@ -17,7 +21,10 @@ function MovieList({ movies, error }) {
             />
 
             <div>
-              <p className="font-medium text-slate-800">{movie.title}</p>
+              <p className="font-medium text-slate-800">
+                {movie.title}
+              </p>
+
               <p className="text-sm text-slate-500">
                 {movie.year} · {movie.director}
               </p>
