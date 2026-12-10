@@ -1,12 +1,7 @@
-
+import SurveyPage from "./pages/SurveyPage";
 
 function App() {
-
-  return (
-    <>
-
-    </>
-  )
+  return <SurveyPage />;
 }
 
-export default App
+export default App;
