@@ -3,13 +3,13 @@ function MovieList({ movies, error }) {
   return (
     <fieldset>
       <div
-        className={`space-y-3 rounded-lg border p-4 ${error ? "border-red-500" : "border-slate-200"
+        className={`space-y-3 bg-white rounded-lg border p-4 ${error ? "border-red-500" : "border-slate-200"
           }`}
       >
         {movies.map((movie) => (
           <label
             key={movie.title}
-            className="flex cursor-pointer items-start gap-3 rounded-lg p-1 transition-colors hover:bg-emerald-100 has-checked:bg-emerald-300"
+            className="flex cursor-pointer items-start gap-3 rounded-lg p-1 transition-colors hover:bg-blue-50 has-checked:bg-blue-100"
           >
             <input
               type="radio"
@@ -17,7 +17,7 @@ function MovieList({ movies, error }) {
               value={movie.title}
               required
               aria-invalid={Boolean(error)}
-              className="mt-1 accent-[#10B981] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+              className="mt-1 accent-[#10B981] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
             />
 
             <div>

@@ -5,7 +5,7 @@ import SurveyForm from "../components/SurveyForm";
 function SurveyPage() {
   return (
     <main className="min-h-screen min-w-[320px] bg-[#F8FAFC] px-4 py-12 font-sans antialiased">
-      <div className="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-8 text-slate-800 shadow-lg">
+      <div className="mx-auto max-w-2xl rounded-2xl border border-slate-400 bg-blue-50 p-8 text-slate-800 shadow-lg">
         <header className="mb-8 rounded-xl border border-blue-800 bg-[#2563EB] p-5 sm:p-6">
           <div className="flex items-center gap-3">
             <Film className="size-7 text-white" aria-hidden="true" />
