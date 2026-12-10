@@ -15,7 +15,7 @@ function SurveyPage() {
           </div>
 
           <p className="mt-2 text-blue-100">
-            Tell us about your favorite movie.
+              แบบสำรวจความคิดเห็นเกี่ยวกับภาพยนตร์ที่คุณชื่นชอบ
           </p>
         </header>
 

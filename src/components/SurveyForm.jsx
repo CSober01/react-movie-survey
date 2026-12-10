@@ -58,23 +58,23 @@ function SurveyForm({ movies }) {
     >
       <section className="space-y-4">
         <h2 className="text-lg font-semibold text-slate-800">
-          Personal Information
+          ข้อมูลส่วนบุคคล
         </h2>
 
         <FormField
-          label="Name"
+          label="ชื่อ"
           id="name"
           type="text"
-          placeholder="Enter your name"
+          placeholder="กรุณากรอกชื่อของคุณ"
           required
           error={errors.name}
         />
 
         <FormField
-          label="Email"
+          label="อีเมล"
           id="email"
           type="email"
-          placeholder="Enter your email"
+          placeholder="กรุณากรอกอีเมลของคุณ"
           required
           error={errors.email}
         />
@@ -82,7 +82,7 @@ function SurveyForm({ movies }) {
 
       <section className="space-y-4">
         <h2 className="text-lg font-semibold text-slate-800">
-          Choose Your Favorite Movie
+          เลือกภาพยนตร์ที่คุณชื่นชอบ
           <span className="ml-1 text-red-600">*</span>
         </h2>
 
@@ -97,14 +97,14 @@ function SurveyForm({ movies }) {
           htmlFor="comment"
           className="mb-2 block text-sm font-medium text-slate-800"
         >
-          Comment (Optional)
+          ความคิดเห็น (ไม่บังคับ)
         </label>
 
         <textarea
           id="comment"
           name="comment"
           rows="4"
-          placeholder="Share your thoughts about the movie..."
+          placeholder="กรุณาระบุความคิดเห็นเพิ่มเติมเกี่ยวกับภาพยนตร์"
           className="w-full resize-none rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-800 outline-none placeholder:text-slate-500 focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/40"
         />
       </section>
@@ -112,11 +112,11 @@ function SurveyForm({ movies }) {
       <div className="flex gap-3">
         <Button type="submit" className="flex-1">
           <Send className="size-4" aria-hidden="true" />
-          <span>Submit Survey</span>
+          <span>ส่งแบบสำรวจ</span>
         </Button>
 
         <Button type="reset" variant="outline" className="px-6">
-          Reset
+          ล้างข้อมูล
         </Button>
       </div>
     </form>
