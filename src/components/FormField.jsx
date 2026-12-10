@@ -1,3 +1,4 @@
+
 function FormField({
   label,
   id,
@@ -31,7 +32,11 @@ function FormField({
       />
 
       {error && (
-        <p id={`${id}-error`} className="mt-1 text-sm text-red-500">
+        <p
+          id={`${id}-error`}
+          className="mt-1 text-sm text-red-500"
+          role="alert"
+        >
           {error}
         </p>
       )}
