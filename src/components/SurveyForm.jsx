@@ -1,0 +1,83 @@
+
+import { Send } from "lucide-react";
+
+import FormField from "./FormField";
+import MovieList from "./MovieList";
+import { Button } from "./ui/button";
+
+function SurveyForm({ movies, errors, onSubmit, onReset }) {
+  return (
+    <form
+      className="space-y-6"
+      onSubmit={onSubmit}
+      onReset={onReset}
+      noValidate
+    >
+      <section className="space-y-4">
+        <h2 className="text-lg font-semibold text-slate-800">
+          ข้อมูลส่วนบุคคล
+        </h2>
+
+        <FormField
+          label="ชื่อ"
+          id="name"
+          type="text"
+          placeholder="กรุณากรอกชื่อของคุณ"
+          required
+          error={errors.name}
+        />
+
+        <FormField
+          label="อีเมล"
+          id="email"
+          type="email"
+          placeholder="กรุณากรอกอีเมลของคุณ"
+          required
+          error={errors.email}
+        />
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-lg font-semibold text-slate-800">
+          เลือกภาพยนตร์ที่คุณชื่นชอบ
+          <span className="ml-1 text-red-600">*</span>
+        </h2>
+
+        <MovieList
+          movies={movies}
+          error={errors.movie}
+        />
+      </section>
+
+      <section>
+        <label
+          htmlFor="comment"
+          className="mb-2 block text-sm font-medium text-slate-800"
+        >
+          ความคิดเห็น (ไม่บังคับ)
+        </label>
+
+        <textarea
+          id="comment"
+          name="comment"
+          rows="4"
+          placeholder="กรุณาระบุความคิดเห็นเพิ่มเติมเกี่ยวกับภาพยนตร์"
+          className="w-full resize-none rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-800 outline-none placeholder:text-slate-500 focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/40"
+        />
+      </section>
+
+      <div className="flex gap-3">
+        <Button type="submit" className="flex-1">
+          <Send className="size-4" aria-hidden="true" />
+          <span>ส่งแบบสำรวจ</span>
+        </Button>
+
+        <Button type="reset" variant="outline" className="px-6">
+          ล้างข้อมูล
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+export default SurveyForm;
