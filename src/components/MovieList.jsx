@@ -2,10 +2,13 @@
 function MovieList({ movies, error }) {
   return (
     <fieldset>
+      <legend className="sr-only">
+        เลือกภาพยนตร์ที่คุณชื่นชอบ
+      </legend>
+
       <div
-        className={`space-y-3 rounded-lg border bg-white p-4 ${
-          error ? "border-red-500" : "border-slate-200"
-        }`}
+        className={`space-y-3 rounded-lg border bg-white p-4 ${error ? "border-red-500" : "border-slate-200"
+          }`}
       >
         {movies.map((movie) => (
           <label
