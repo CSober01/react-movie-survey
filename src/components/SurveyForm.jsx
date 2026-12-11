@@ -1,59 +1,16 @@
 
-import { useState } from "react";
 import { Send } from "lucide-react";
 
 import FormField from "./FormField";
 import MovieList from "./MovieList";
-import SurveySummary from "./SurveySummary";
 import { Button } from "./ui/button";
-import { validateSurvey } from "../utils/validation";
 
-function SurveyForm({ movies }) {
-  const [submittedData, setSubmittedData] = useState(null);
-  const [errors, setErrors] = useState({});
-
-  function handleSubmit(event) {
-    event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-
-    const data = {
-      name: formData.get("name"),
-      email: formData.get("email"),
-      movie: formData.get("movie"),
-      comment: formData.get("comment"),
-    };
-
-    const validationErrors = validateSurvey(data);
-
-    setErrors(validationErrors);
-
-    if (Object.keys(validationErrors).length > 0) {
-      return;
-    }
-
-    setSubmittedData(data);
-  }
-
-  function handleStartOver() {
-    setSubmittedData(null);
-    setErrors({});
-  }
-
-  if (submittedData) {
-    return (
-      <SurveySummary
-        submission={submittedData}
-        onStartOver={handleStartOver}
-      />
-    );
-  }
-
+function SurveyForm({ movies, errors, onSubmit, onReset }) {
   return (
     <form
       className="space-y-6"
-      onSubmit={handleSubmit}
-      onReset={() => setErrors({})}
+      onSubmit={onSubmit}
+      onReset={onReset}
       noValidate
     >
       <section className="space-y-4">
